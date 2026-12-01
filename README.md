@@ -1,12 +1,36 @@
-# Summarist virtual internship
+# Summarist
 
-A full-stack book-summary and audiobook app built with Next.js (App Router),
-React, TypeScript, Firebase Authentication, Firestore, and Stripe (test mode).
+A full-stack book-summary and audiobook app, built in a virtual internship with
+Next.js (App Router), React, TypeScript, Firebase Authentication, Firestore and
+Stripe (test mode).
+
+**[Live site](https://summarist-michael-lawson.vercel.app/)** ·
+**[Case study](https://www.mll-creativeeng.com/case-studies/summarist/)**
+
+![The For You feed: a sidebar, a selected book and rows of recommended and suggested books](docs/summarist-for-you.jpg)
+
+## About this project
+
+This was a virtual internship. I received a written brief, a reference design,
+a static HTML starter (`index.html`, `style.css` and `assets/`, kept unchanged
+for reference; the first three commits are that starter) and a public book API.
+I rebuilt the product in eleven stages, each on its own branch and merged
+through a pull request. The sections below record each stage in order.
 
 Features: a responsive marketing homepage; email/password, Google, and guest
 login with password reset; a For You feed; book details; a reader and audio
 player; search by title or author; a saved and finished-book library; monthly
 and annual subscription checkout with a seven-day trial; and account settings.
+
+Highlights:
+
+- **Server-checked access.** Premium content comes through a server route that
+  verifies the Firebase ID token (including revocation) and the live Stripe
+  subscription. Firestore rules deny all direct browser access.
+- **Webhooks that can't be replayed into the wrong state.** Signature
+  verification, test-mode only, event IDs deduplicated in a transaction, and a
+  refund or dispute block that later events can't clear.
+- **40 tests** on Node's built-in test runner, plus one Firebase emulator test.
 
 ## Run locally
 
